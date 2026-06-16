@@ -89,9 +89,10 @@
       const cfg = jsyaml.load(cfgEl.value);
       const files = BrightspaceCore.build(cfg); // validates internally
       const blob = await buildZipBlob(files);
-      const base = BrightspaceCore.slugify(cfg.course.code || cfg.course.title, 'course');
-      downloadBlob(blob, base + '.zip');
-      setStatus(`Built ${Object.keys(files).length} files. Downloaded ${base}.zip`, 'ok');
+      // Generic default name; the form UI will let the user name it later.
+      const filename = BrightspaceCore.DEFAULT_BASENAME + '.zip';
+      downloadBlob(blob, filename);
+      setStatus(`Built ${Object.keys(files).length} files. Downloaded ${filename}`, 'ok');
     } catch (e) {
       setStatus('Error: ' + e.message, 'err');
     }
