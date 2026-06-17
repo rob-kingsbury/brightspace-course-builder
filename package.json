@@ -1,6 +1,6 @@
 {
   "name": "brightspace-course-builder",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Browser tool to build Brightspace (D2L) import packages from a simple course description.",
   "license": "MIT",
   "author": "Rob Kingsbury",
